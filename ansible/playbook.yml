@@ -1,0 +1,21 @@
+---
+- name: Configure on-prem web server
+  hosts: all
+  become: yes
+  gather_facts: yes
+
+  pre_tasks:
+    - name: Print which server we are configuring
+      ansible.builtin.debug:
+        msg: "Configuring {{ inventory_hostname }} (On-Premises Hyper-V VM)"
+
+  roles:
+    - webserver
+
+  post_tasks:
+    - name: Verify Nginx is responding
+      ansible.builtin.uri:
+        url: "http://{{ ansible_host }}"
+        status_code: 200
+      delegate_to: localhost
+      become: no

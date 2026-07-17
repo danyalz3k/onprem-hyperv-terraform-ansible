@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>On-Prem Web Server</title>
+</head>
+<body>
+  <h1>Configured by Ansible</h1>
+  <p>Environment: On-Premises (Hyper-V)</p>
+  <p>Host: {{ ansible_hostname }}</p>
+  <p>OS: {{ ansible_distribution }} {{ ansible_distribution_version }}</p>
+  <p>IP: {{ ansible_default_ipv4.address }}</p>
+</body>
+</html>
